@@ -1249,6 +1249,89 @@ window.PORTFOLIO = {
         }
       ],
       related: ["signalwise-mvp", "eval-framework", "ai-agents-need-control-systems"]
+    },
+
+    /* ============ AGENTS' MEMORY (PAYTM HACKATHON) ============
+       Added 8 Dec 2026. Built for the Paytm Hackathon, Oct 2026. Every
+       number below comes from the repository's completion audit. No
+       hackathon placing is claimed. */
+    {
+      id: "agents-memory",
+      title: "Agents' Memory — What an Agent Keeps After the Restart",
+      org: "Paytm Hackathon",
+      category: "agents",
+      industry: "Agent memory · Customer support · Evaluation design",
+      year: "2026",
+      addedAt: "2026-12-08",
+      status: "Shipped project",
+      effortDays: 0,
+      effortLabel: "Built and tested locally · Oct 2026",
+      tagline: "An agent that forgets the customer between messages is a form with extra steps.",
+      summary:
+        "A persistent user-memory service built for the Paytm Hackathon. A customer explains one billing problem " +
+        "across several messages; a parent graph keeps the conversation and a billing worker restores its own " +
+        "state, so the duplicate charge, the plan tier and the refund request stay connected — even after the " +
+        "application restarts. All four demonstration gates and all 55 planned acceptance cases passed.",
+      tags: ["Agent memory", "LangGraph", "PostgreSQL + pgvector", "Evaluation gates", "Hackathon"],
+      stats: [
+        { v: "55/55", l: "acceptance cases passed" },
+        { v: "89",    l: "PostgreSQL checks, 0 skipped" },
+        { v: "4/4",   l: "demonstration gates passed" }
+      ],
+      repo: {
+        name: "rishimunikesarwani-hub/agents-memory",
+        url: "https://github.com/rishimunikesarwani-hub/agents-memory",
+        public: true
+      },
+      links: [
+        { k: "GitHub", t: "Three agent-memory projects, with tests and run records", url: "https://github.com/rishimunikesarwani-hub/agents-memory" },
+        { k: "Completion audit", t: "Every case mapped to its test", url: "https://github.com/rishimunikesarwani-hub/agents-memory/blob/main/Demo-Day/docs/eval-completion-audit.md" }
+      ],
+      gate: {
+        rule: "Is the proposed memory valid, in scope for this user, and confident enough to save?",
+        pass: "Saved to the profile and the search index, with its source recorded",
+        fail: "Not saved — low-confidence facts are quarantined; secrets and oversized content are rejected"
+      },
+      sections: [
+        {
+          h: "The problem",
+          type: "prose",
+          body: [
+            "A customer rarely explains a billing problem in one message. The duplicate charge comes first, the plan tier later, the refund request last. An agent without memory treats each message as a new customer, and the customer repeats themselves.",
+            "The goal was to show, one component at a time, what each part of the system remembers, how it receives context, and whether that memory survives a restart — and to prove each boundary with an observable test."
+          ]
+        },
+        {
+          h: "How it works",
+          type: "list",
+          body: [
+            "<strong>Parent graph</strong> — keeps the conversation and hands the billing worker only the earlier messages it needs.",
+            "<strong>Billing worker</strong> — restores its own conversation state when it returns, instead of starting from zero.",
+            "<strong>Long-term memory</strong> — selected facts become a structured profile after validation. PostgreSQL stores checkpoints and records; pgvector gives similarity search in the same database.",
+            "<strong>Corrections</strong> — when the user changes a preference (dark mode to light mode), the old fact is removed and unrelated facts stay intact."
+          ]
+        },
+        {
+          h: "The four demonstrations",
+          type: "table",
+          head: ["Demo", "What it proves", "Result"],
+          body: [
+            ["1 · Save memory", "Facts are saved with their source and stay scoped to one user and organisation", "Pass"],
+            ["2 · Restart", "A new process restores the conversation and long-term memory; a failed database save is never reported as success", "Pass"],
+            ["3 · Change memory", "Corrections replace the old fact without duplicates; low-confidence facts are quarantined", "Pass"],
+            ["4 · Worker persistence", "A returning worker keeps its own state", "Pass"]
+          ]
+        },
+        {
+          h: "What the evaluation shows",
+          type: "note",
+          body: [
+            "Three verification layers: 77 checks on a controlled memory backend, 89 on PostgreSQL and pgvector with none skipped, and 5 live OpenAI checks. The test doubles live only in the test folder — the application never quietly swaps in a fake provider when OpenAI fails.",
+            "The repository also holds two smaller experiments: a memory-policy lab that applies read and write rules to agent memory, and a chatbot that compares one conversation with saved state and one without."
+          ]
+        }
+      ],
+      related: ["eval-framework", "healthcare-agent", "agentic-loan-processing"]
     }
   ],
 
@@ -1410,6 +1493,15 @@ window.PORTFOLIO = {
       tradeoffs: ["Specialist agents clarify ownership and evidence, but introduce hand-offs that must be monitored and tested.", "More automation can reduce turnaround time, but high-consequence lending decisions need explicit authority, policy checks and a defensible audit trail."],
       pm: { decision: "Use agents to prepare and explain the decision; keep consequential approval authority explicit and accountable.", next: "Define a golden set of complete, incomplete, conflicting and policy-fail applications before any live integration." },
       deployment: { status: "Architecture case study only", provider: "Portfolio page", runtime: "Static analysis", note: "No lending system is connected, reproduced or claimed." }
+    },
+    "agents-memory": {
+      problem: "A customer explains one billing problem across several messages; an agent without memory loses the earlier context and makes the customer repeat themselves.",
+      solution: "A parent graph keeps the conversation, a billing worker restores its own state, and validated facts become long-term memory in PostgreSQL with pgvector search.",
+      proof: { status: "Shipped project", note: "The public repository holds the code, tests and run records. It runs locally; no hosted demo is linked.", links: [{ k: "GitHub", t: "agents-memory repository", url: "https://github.com/rishimunikesarwani-hub/agents-memory" }] },
+      architecture: { summary: "Parent graph, persistent billing worker, validated memory updates, and one PostgreSQL database for checkpoints, profile records and vector search.", components: ["Parent graph", "Billing worker", "Memory validator", "PostgreSQL checkpoints", "pgvector search", "OpenAI"] },
+      tradeoffs: ["Saving more memory gives better context, but every saved fact needs scope, provenance and a way to correct it.", "A confidence threshold keeps doubtful facts out, but some true facts wait in quarantine until confirmed."],
+      pm: { decision: "Prove each memory boundary with an observable test before adding the next feature.", next: "Add a browser interface and measure memory quality on real support conversations." },
+      deployment: { status: "Local only", provider: "Docker + PostgreSQL", runtime: "Python command-line service", note: "No refunds are performed and no production system is connected." }
     }
   },
 

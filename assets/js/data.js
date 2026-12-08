@@ -24,6 +24,7 @@ window.PORTFOLIO = {
        Add or remove lines freely. Empty the list and the whole block
        disappears, the same way github does. */
     linkedinEmbeds: [
+      "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7535799078144618496?collapsed=1",
       "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7494456792471642112?collapsed=1",
       "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7493221021253058560?collapsed=1"
     ],

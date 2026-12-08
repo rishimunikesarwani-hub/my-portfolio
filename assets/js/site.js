@@ -1693,7 +1693,9 @@
     /* Accepts the list, or a bare string from the older single-post field.
        Blank entries are dropped so a commented-out line cannot leave a gap. */
     var embeds = (p.linkedinEmbeds || (p.linkedinEmbed ? [p.linkedinEmbed] : []))
-      .filter(function (s) { return s; });
+      .filter(function (s) { return s; })
+      /* Newest first, so slicing keeps the latest four. Rishi asked for four on 2026-12-08. */
+      .slice(0, 4);
 
     $("#contactBody").innerHTML = '<div class="wrap"><div class="contact-grid">' +
       '<div>' +

@@ -1437,14 +1437,19 @@ window.PORTFOLIO = {
      ----------------------------------------------------------------- */
   experience: [
     {
-      role: "Founding Advisor & Business Consultant (pro bono)",
+      /* Updated 2026-12-08 from the 02.11.2026 master résumé: the role is now
+         Founding AI Product Manager, not a pro bono advisory seat. The résumé
+         says Jan 2025 as the start date; the site keeps Dec 2025 until Rishi
+         confirms which one is right. */
+      role: "Founding AI Product Manager & Business Consultant",
       org: "AayoApp — pre-seed event-discovery platform",
       place: "New Delhi",
       when: "Dec 2025 – present",
       points: [
+        "Built and lead an intern development team, using Claude Code to turn product requirements into application features.",
+        "Developed a real-time people-to-people matching flow that helps users discover and connect with relevant people.",
+        "Built multi-agent workflows for internal development automation, with specification-driven tests, evaluation gates and human review deciding release readiness.",
         "Designed the revenue architecture — a 10% commission core plus five sub-streams (promoted listings, organiser plans, top placement, brand ads, venue partnerships). Adopted as the basis of the ₹1 Cr pre-seed ask.",
-        "Sized the market through TAM-SAM-SOM against Luma, Meetup, Eventbrite and BookMyShow, and built the projections and valuation framework behind the raise.",
-        "Cut MVP scope against real constraints — three engineers, nine months of runway. Protected velocity by removing features, not adding them.",
         "Platform reached 1,100+ organic users and 90+ events on zero paid spend."
       ]
     },
